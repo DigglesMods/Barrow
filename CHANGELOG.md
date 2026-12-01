@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Changes
+- a filled barrow is no longer shown in the hand of the dwarf (#2), idea by Mastervegito
+- new mod setting "Hide barrow when carried" (on by default); when it is switched off, barrows hidden before get their model back
+
 ## [v1.3] - 2021-01-11
 ### Changes
 - support for Russian language
