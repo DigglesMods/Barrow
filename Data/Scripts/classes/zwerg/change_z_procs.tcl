@@ -1,3 +1,5 @@
+$if:HIDE_BARROW
+
 $start
 $after
 	inv_add this $item
@@ -21,3 +23,5 @@ $put
 	if {[get_objclass $item] == "Schubkarren"} {call_method $item update_anim 1}
 
 $end
+
+$ifend

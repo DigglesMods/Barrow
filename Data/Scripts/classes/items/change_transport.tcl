@@ -5,6 +5,8 @@ $with
 Schubkarren wood transport
 $end
 
+$if:HIDE_BARROW
+
 $start
 $replace
 	class_defaultanim schubkarren.standard
@@ -56,3 +58,5 @@ $with
 		set barrow_tick [gettime]
 		timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
 $end
+
+$ifend

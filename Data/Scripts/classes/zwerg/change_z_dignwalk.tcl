@@ -1,3 +1,5 @@
+$if:HIDE_BARROW
+
 $start
 $before
 	// Sonderfall Kiepe
@@ -8,3 +10,5 @@ $put
 	}
 
 $end
+
+$ifend

@@ -25,6 +25,22 @@
 		}
 	],
 	
+	"settings" : [
+		{
+			"id" : "HIDE_BARROW",
+			"type" : "bool",
+			"default" : true,
+			"name" :  {
+				"en" : "Hide barrow when carried",
+				"de" : "Schubkarre beim Tragen ausblenden"
+			},
+			"description" : {
+				"en" : "A filled barrow is not shown in the hand of the dwarf",
+				"de" : "Eine gefüllte Schubkarre wird nicht in der Hand des Zwergs angezeigt"
+			}
+		}
+	],
+	
 	"directories" : [
 		{
 			"type" : "data",
