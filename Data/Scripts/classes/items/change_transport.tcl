@@ -60,3 +60,42 @@ $with
 $end
 
 $ifend
+
+$if:!HIDE_BARROW
+
+$start
+$replace
+	class_defaultanim schubkarren.standard
+
+	obj_init {
+		call scripts/misc/autodef.tcl
+		set_anim this schubkarren.standard 0 $ANIM_STILL
+$with
+	class_defaultanim schubkarren.standard
+
+	// Barrow mod with the setting "hide barrow" off: barrows that were hidden while the setting
+	// was on get their model back (savegames). Their timer does it once and stops itself.
+	def_event evt_timer0
+	handle_event evt_timer0 {
+		global ANIM_STILL barrow_anim
+		if {[info exists barrow_anim] && $barrow_anim != "schubkarren.standard"} {
+			set barrow_anim schubkarren.standard
+			set_anim this schubkarren.standard 0 $ANIM_STILL
+		}
+		timer_unset this 0
+	}
+
+	method update_anim {show} {
+		global ANIM_STILL barrow_anim
+		if {[info exists barrow_anim] && $barrow_anim != "schubkarren.standard"} {
+			set barrow_anim schubkarren.standard
+			set_anim this schubkarren.standard 0 $ANIM_STILL
+		}
+	}
+
+	obj_init {
+		call scripts/misc/autodef.tcl
+		set_anim this schubkarren.standard 0 $ANIM_STILL
+$end
+
+$ifend
