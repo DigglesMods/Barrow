@@ -6,9 +6,14 @@ Schubkarren wood transport
 $end
 
 $start
-$after
+$replace
 	class_defaultanim schubkarren.standard
-$put
+
+	obj_init {
+		call scripts/misc/autodef.tcl
+		set_anim this schubkarren.standard 0 $ANIM_STILL
+$with
+	class_defaultanim schubkarren.standard
 
 	// Barrow mod: hide the barrow while it is in an inventory. The engine shows a filled
 	// barrow in the hand of the gnome and only switches its visibility, so the model is swapped
@@ -41,13 +46,10 @@ $put
 			if {$show} {set_anim this $a 0 $ANIM_STILL} {set_anim this $a 0 0}
 		}
 	}
-$end
 
-$start
-$after
+	obj_init {
+		call scripts/misc/autodef.tcl
 		set_anim this schubkarren.standard 0 $ANIM_STILL
-$put
-
 		set barrow_anim schubkarren.standard
 		set barrow_timer 1
 		timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
