@@ -20,7 +20,8 @@ $with
 	// for an invisible one. Checked every second and directly when a gnome takes or drops it.
 	def_event evt_timer0
 	handle_event evt_timer0 {
-		global ANIM_STILL barrow_anim
+		global ANIM_STILL barrow_anim barrow_tick
+		set barrow_tick [gettime]
 		set show [expr {![is_contained this] || [get_instore this]}]
 		if {$show} {set a schubkarren.standard} {set a fenris_dummy.standard}
 		if {![info exists barrow_anim] || $barrow_anim != $a} {
@@ -30,11 +31,12 @@ $with
 	}
 
 	// show: 1 = barrow model, 0 = invisible, auto = invisible while in an inventory (not in a store)
-	method update_anim {{show auto}} {
-		global ANIM_STILL barrow_anim barrow_timer
-		if {![info exists barrow_timer]} {
-			// barrows from savegames without the timer
-			set barrow_timer 1
+	method update_anim {show} {
+		global ANIM_STILL barrow_anim barrow_tick
+		if {![info exists barrow_tick] || [gettime] - $barrow_tick > 3} {
+			// timer not running (barrows from savegames before this change): start it
+			set barrow_tick [gettime]
+			catch {timer_unset this 0}
 			timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
 		}
 		if {$show == "auto"} {
@@ -51,6 +53,6 @@ $with
 		call scripts/misc/autodef.tcl
 		set_anim this schubkarren.standard 0 $ANIM_STILL
 		set barrow_anim schubkarren.standard
-		set barrow_timer 1
+		set barrow_tick [gettime]
 		timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
 $end

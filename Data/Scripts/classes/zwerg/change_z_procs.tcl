@@ -3,7 +3,7 @@ $after
 	inv_add this $item
 $put
 
-	if {[get_objclass $item] == "Schubkarren"} {call_method $item update_anim}
+	if {[get_objclass $item] == "Schubkarren"} {call_method $item update_anim auto}
 $end
 
 $start
