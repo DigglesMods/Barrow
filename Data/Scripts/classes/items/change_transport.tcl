@@ -4,3 +4,51 @@ Schubkarren food transport
 $with
 Schubkarren wood transport
 $end
+
+$start
+$after
+	class_defaultanim schubkarren.standard
+$put
+
+	// Barrow mod: hide the barrow while it is in an inventory. The engine shows a filled
+	// barrow in the hand of the gnome and only switches its visibility, so the model is swapped
+	// for an invisible one. Checked every second and directly when a gnome takes or drops it.
+	def_event evt_timer0
+	handle_event evt_timer0 {
+		global ANIM_STILL barrow_anim
+		set show [expr {![is_contained this] || [get_instore this]}]
+		if {$show} {set a schubkarren.standard} {set a fenris_dummy.standard}
+		if {![info exists barrow_anim] || $barrow_anim != $a} {
+			set barrow_anim $a
+			if {$show} {set_anim this $a 0 $ANIM_STILL} {set_anim this $a 0 0}
+		}
+	}
+
+	// show: 1 = barrow model, 0 = invisible, auto = invisible while in an inventory (not in a store)
+	method update_anim {{show auto}} {
+		global ANIM_STILL barrow_anim barrow_timer
+		if {![info exists barrow_timer]} {
+			// barrows from savegames without the timer
+			set barrow_timer 1
+			timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
+		}
+		if {$show == "auto"} {
+			set show [expr {![is_contained this] || [get_instore this]}]
+		}
+		if {$show} {set a schubkarren.standard} {set a fenris_dummy.standard}
+		if {![info exists barrow_anim] || $barrow_anim != $a} {
+			set barrow_anim $a
+			if {$show} {set_anim this $a 0 $ANIM_STILL} {set_anim this $a 0 0}
+		}
+	}
+$end
+
+$start
+$after
+		set_anim this schubkarren.standard 0 $ANIM_STILL
+$put
+
+		set barrow_anim schubkarren.standard
+		set barrow_timer 1
+		timer_event this evt_timer0 -repeat -1 -interval 1 -userid 0
+$end
