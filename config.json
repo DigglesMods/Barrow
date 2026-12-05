@@ -1,5 +1,6 @@
 ﻿{
 	"version" : "1.4",
+	"modManagerVersion" : ">=1.2.1",
 	"author" : "Chris1231",
 	
 	"name" :  {
