@@ -1,0 +1,8 @@
+{
+	"$schema" : "https://raw.githubusercontent.com/DigglesMods/EnginePatch/HEAD/.tools/schema/mod.schema.json",
+	"format" : 1,
+	"description" : "Barrow: extra inventory slots of the barrow (mod setting BARROW_SLOTS, vanilla 6)",
+	"values" : {
+		"transport.Schubkarren" : "$print:BARROW_SLOTS"
+	}
+}
