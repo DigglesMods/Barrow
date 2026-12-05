@@ -1,6 +1,6 @@
 ﻿{
 	"version" : "1.4",
-	"modManagerVersion" : ">=1.2.1",
+	"modManagerVersion" : ">=1.4",
 	"author" : "Chris1231",
 	
 	"name" :  {
@@ -39,6 +39,21 @@
 				"en" : "A filled barrow is not shown in the hand of the dwarf",
 				"de" : "Eine gefüllte Schubkarre wird nicht in der Hand des Zwergs angezeigt"
 			}
+		},
+		{
+			"id" : "BARROW_SLOTS",
+			"type" : "int",
+			"default" : 6,
+			"min" : 0,
+			"max" : 30,
+			"name" :  {
+				"en" : "Inventory slots of the barrow",
+				"de" : "Inventarplätze der Schubkarre"
+			},
+			"description" : {
+				"en" : "Extra inventory slots a barrow gives to a dwarf (default 6)",
+				"de" : "Zusätzliche Inventarplätze, die eine Schubkarre einem Zwerg gibt (Standard 6)"
+			}
 		}
 	],
 	
@@ -51,5 +66,9 @@
 				"id" : "DigglesHDmod"
 			}
 		}
+	],
+	
+	"dependencies" : [
+		{ "id" : "EnginePatch", "version" : ">=1.0" }
 	]
 }

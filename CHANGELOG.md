@@ -4,8 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changes
+- new mod setting "Inventory slots of the barrow" (default 6, 0-30)
+
 ### Compatibility
-- Needs DigglesModManager 1.2.1 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
+- Needs DigglesModManager 1.4 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
+- Needs the mod EnginePatch v1.0 or later (new dependency, it changes the slot count in the game engine).
 
 ## [v1.4] - 2026-12-04
 ### Changes
